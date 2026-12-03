@@ -1,0 +1,249 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #C0FFF3;
+  --color-on-primary: #003731;
+  --color-primary-container: #06F0D8;
+  --color-on-primary-container: #003731;
+  --color-secondary: #FFB0CD;
+  --color-on-secondary: #640039;
+  --color-secondary-container: #EC4899;
+  --color-on-secondary-container: #222222;
+  --color-tertiary: #CAD5FF;
+  --color-on-tertiary: #002A78;
+  --color-tertiary-container: #2563EB;
+  --color-on-tertiary-container: #FFFFFF;
+  --color-error: #FFB4AB;
+  --color-on-error: #690005;
+  --color-background: #0D1321;
+  --color-on-background: #DDE2F6;
+  --color-surface: #0D1321;
+  --color-surface-dim: #080E1C;
+  --color-surface-bright: #333949;
+  --color-surface-container-lowest: #080E1C;
+  --color-surface-container-low: #151B2A;
+  --color-surface-container: #191F2E;
+  --color-surface-container-high: #242A39;
+  --color-surface-container-highest: #2F3544;
+  --color-on-surface: #DDE2F6;
+  --color-on-surface-variant: #B9CAC6;
+  --color-outline: #849490;
+  --color-outline-variant: #3A4A47;
+  --color-apex-cyan: #06F0D8;
+  --color-apex-magenta: #EC4899;
+  --color-apex-cobalt: #2563EB;
+  --color-apex-violet: #7C3AED;
+  --color-apex-pink: #F472B6;
+
+  --radius-sm: 4px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+  --spacing-3xl: 64px;
+
+  --font-display: "Plus Jakarta Sans", sans-serif;
+  --font-headline: "Plus Jakarta Sans", sans-serif;
+  --font-title: "Plus Jakarta Sans", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-label: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --text-display-lg: 52px;
+  --text-display-lg--line-height: 58px;
+  --text-display-lg--letter-spacing: -1px;
+  --text-display-lg--font-weight: 800;
+
+  --text-display-lg-mobile: 32px;
+  --text-display-lg-mobile--line-height: 38px;
+  --text-display-lg-mobile--letter-spacing: -0.5px;
+  --text-display-lg-mobile--font-weight: 800;
+
+  --text-headline-lg: 36px;
+  --text-headline-lg--line-height: 44px;
+  --text-headline-lg--letter-spacing: -0.5px;
+  --text-headline-lg--font-weight: 800;
+
+  --text-headline-lg-mobile: 28px;
+  --text-headline-lg-mobile--line-height: 34px;
+  --text-headline-lg-mobile--letter-spacing: -0.25px;
+  --text-headline-lg-mobile--font-weight: 800;
+
+  --text-headline-md: 24px;
+  --text-headline-md--line-height: 32px;
+  --text-headline-md--letter-spacing: -0.25px;
+  --text-headline-md--font-weight: 700;
+
+  --text-title-lg: 20px;
+  --text-title-lg--line-height: 28px;
+  --text-title-lg--letter-spacing: 0px;
+  --text-title-lg--font-weight: 700;
+
+  --text-body-lg: 18px;
+  --text-body-lg--line-height: 28px;
+  --text-body-lg--letter-spacing: 0px;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 15px;
+  --text-body-md--line-height: 24px;
+  --text-body-md--letter-spacing: 0px;
+  --text-body-md--font-weight: 400;
+
+  --text-body-sm: 13px;
+  --text-body-sm--line-height: 20px;
+  --text-body-sm--letter-spacing: 0px;
+  --text-body-sm--font-weight: 400;
+
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--letter-spacing: 0.25px;
+  --text-label-lg--font-weight: 700;
+
+  --text-label-sm: 11px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--letter-spacing: 1.5px;
+  --text-label-sm--font-weight: 700;
+
+  --text-mono-sm: 12px;
+  --text-mono-sm--line-height: 18px;
+  --text-mono-sm--letter-spacing: 0px;
+  --text-mono-sm--font-weight: 600;
+}
+
+@layer utilities {
+  .duration-state-change {
+    transition-duration: 200ms;
+    transition-timing-function: ease-out;
+  }
+  .max-w-xs { max-width: 20rem; }
+  .max-w-sm { max-width: 24rem; }
+  .max-w-md { max-width: 28rem; }
+  .max-w-lg { max-width: 32rem; }
+  .max-w-xl { max-width: 36rem; }
+  .max-w-2xl { max-width: 42rem; }
+  .max-w-3xl { max-width: 48rem; }
+}
+
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+.circuit-grid {
+  background-image:
+    linear-gradient(to right, rgba(6, 240, 216, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(124, 58, 237, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.btn-apex-gradient {
+  background: linear-gradient(95deg, #06F0D8 0%, #38BDF8 50%, #F472B6 100%);
+  box-shadow: 0 10px 28px -6px rgba(6, 240, 216, 0.35), 0 8px 24px -8px rgba(236, 72, 153, 0.38);
+}
+
+.btn-apex-gradient:hover {
+  filter: brightness(1.06);
+  box-shadow: 0 14px 34px -6px rgba(6, 240, 216, 0.48), 0 10px 28px -8px rgba(236, 72, 153, 0.5);
+}
+
+.studio-card {
+  background: linear-gradient(165deg, rgba(25, 31, 46, 0.88) 0%, rgba(13, 19, 33, 0.96) 100%);
+  backdrop-filter: blur(12px);
+}
+
+.studio-card-featured {
+  background: linear-gradient(165deg, rgba(36, 42, 57, 0.94) 0%, rgba(21, 27, 42, 0.98) 100%);
+  box-shadow: 0 20px 50px -15px rgba(37, 99, 235, 0.32), 0 0 0 1px rgba(236, 72, 153, 0.22);
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes floatDelayed {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(7px); }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: floatDelayed 6.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-float-delayed {
+    animation: none;
+  }
+}
+
+/* Form control styling matching @tailwindcss/forms dark surfaces */
+input[type="radio"].apex-radio,
+input[type="checkbox"].apex-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 1rem;
+  height: 1rem;
+  border: 1px solid #849490;
+  background-color: #151B2A;
+  display: inline-grid;
+  place-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+input[type="radio"].apex-radio {
+  border-radius: 9999px;
+}
+
+input[type="checkbox"].apex-checkbox {
+  border-radius: 4px;
+}
+
+input[type="radio"].apex-radio:checked {
+  border-color: #06F0D8;
+  background-color: #06F0D8;
+}
+
+input[type="radio"].apex-radio:checked::before {
+  content: "";
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 9999px;
+  background-color: #080E1C;
+}
+
+input[type="checkbox"].apex-checkbox:checked {
+  border-color: currentColor;
+  background-color: currentColor;
+}
+
+input[type="checkbox"].apex-checkbox:checked::before {
+  content: "";
+  width: 0.6rem;
+  height: 0.6rem;
+  background-color: #080E1C;
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+}

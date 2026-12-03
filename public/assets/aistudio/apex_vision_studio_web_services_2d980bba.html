@@ -1,0 +1,1077 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apex Vision Studio — Web Design, Shopify &amp; Add-Ons</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C0FFF3',
+        'on-primary': '#003731',
+        'primary-container': '#06F0D8',
+        'on-primary-container': '#003731',
+        'secondary': '#FFB0CD',
+        'on-secondary': '#640039',
+        'secondary-container': '#EC4899',
+        'on-secondary-container': '#222222',
+        'tertiary': '#CAD5FF',
+        'on-tertiary': '#002A78',
+        'tertiary-container': '#2563EB',
+        'on-tertiary-container': '#FFFFFF',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'background': '#0D1321',
+        'on-background': '#DDE2F6',
+        'surface': '#0D1321',
+        'surface-dim': '#080E1C',
+        'surface-bright': '#333949',
+        'surface-container-lowest': '#080E1C',
+        'surface-container-low': '#151B2A',
+        'surface-container': '#191F2E',
+        'surface-container-high': '#242A39',
+        'surface-container-highest': '#2F3544',
+        'on-surface': '#DDE2F6',
+        'on-surface-variant': '#B9CAC6',
+        'outline': '#849490',
+        'outline-variant': '#3A4A47',
+        'apex-cyan': '#06F0D8',
+        'apex-magenta': '#EC4899',
+        'apex-cobalt': '#2563EB',
+        'apex-violet': '#7C3AED',
+        'apex-pink': '#F472B6',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '1.5px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'surface-enter': '300ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    .circuit-grid {
+      background-image:
+        linear-gradient(to right, rgba(6, 240, 216, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(124, 58, 237, 0.05) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+    .btn-apex-gradient {
+      background: linear-gradient(95deg, #06F0D8 0%, #38BDF8 50%, #F472B6 100%);
+      box-shadow: 0 10px 28px -6px rgba(6, 240, 216, 0.35), 0 8px 24px -8px rgba(236, 72, 153, 0.38);
+    }
+    .btn-apex-gradient:hover {
+      filter: brightness(1.06);
+      box-shadow: 0 14px 34px -6px rgba(6, 240, 216, 0.48), 0 10px 28px -8px rgba(236, 72, 153, 0.5);
+    }
+    .studio-card {
+      background: linear-gradient(165deg, rgba(25, 31, 46, 0.88) 0%, rgba(13, 19, 33, 0.96) 100%);
+      backdrop-filter: blur(12px);
+    }
+    .studio-card-featured {
+      background: linear-gradient(165deg, rgba(36, 42, 57, 0.94) 0%, rgba(21, 27, 42, 0.98) 100%);
+      box-shadow: 0 20px 50px -15px rgba(37, 99, 235, 0.32), 0 0 0 1px rgba(236, 72, 153, 0.22);
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes floatDelayed {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(7px); }
+    }
+    .animate-float-slow { animation: floatSlow 5.5s ease-in-out infinite; }
+    .animate-float-delayed { animation: floatDelayed 6.2s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-float-slow, .animate-float-delayed { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Sticky Dark Glass Navigation Header -->
+  <header class="sticky top-0 z-50 bg-surface/90 backdrop-blur-xl border-b border-outline-variant">
+    <div class="max-w-6xl mx-auto px-md sm:px-lg lg:px-xl py-md flex items-center justify-between gap-md">
+      <!-- Brand Logo & Wordmark -->
+      <a href="#top" class="flex items-center gap-sm sm:gap-md group min-w-0">
+        <div class="w-10 h-10 shrink-0 rounded-md bg-surface-container-high border border-outline-variant flex items-center justify-center group-hover:border-apex-cyan transition-colors duration-state-change">
+          <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="navApexGrad" x1="10" y1="10" x2="54" y2="54" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#06F0D8"></stop>
+                <stop offset="50%" stop-color="#2563EB"></stop>
+                <stop offset="100%" stop-color="#EC4899"></stop>
+              </linearGradient>
+            </defs>
+            <path d="M32 10L51 50H42L32 28L22 50H13L32 10Z" fill="url(#navApexGrad)"></path>
+            <ellipse cx="32" cy="38" rx="12" ry="7.5" fill="#0D1321" stroke="url(#navApexGrad)" stroke-width="2.5"></ellipse>
+            <circle cx="32" cy="38" r="4" fill="#06F0D8"></circle>
+          </svg>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span class="font-display text-title-lg text-on-surface leading-none whitespace-nowrap" data-design-text-token="title-lg">
+            Apex Vision <span class="text-apex-cyan">Studio</span>
+          </span>
+          <span class="font-label text-label-sm uppercase text-on-surface-variant hidden sm:block mt-xs" data-design-text-token="label-sm">
+            Web • Brand • Shopify
+          </span>
+        </div>
+      </a>
+
+      <!-- Navigation Links + Right CTA -->
+      <div class="flex items-center gap-lg shrink-0">
+        <nav class="hidden md:flex items-center gap-lg font-label text-label-lg text-on-surface-variant" aria-label="Primary navigation">
+          <a href="#services" class="text-apex-cyan hover:text-primary transition-colors duration-state-change">Web Services</a>
+          <a href="#addons" class="hover:text-apex-cyan transition-colors duration-state-change">Add-Ons</a>
+          <a href="#intake" class="hover:text-apex-cyan transition-colors duration-state-change">Quote Form</a>
+          <a href="#about-teaser" class="hover:text-apex-cyan transition-colors duration-state-change">Studio</a>
+        </nav>
+
+        <a href="#intake" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-md sm:px-lg py-sm rounded-md bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-lg hover:border-apex-cyan hover:text-apex-cyan transition-colors duration-state-change shrink-0 whitespace-nowrap">
+          <span data-design-text-token="label-lg">Get a Quote</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="flex-1">
+
+    <!-- 2-Column Hero Section -->
+    <section class="relative overflow-hidden circuit-grid pt-2xl pb-3xl border-b border-outline-variant">
+      <!-- Ambient Radial Glows -->
+      <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+        <div class="absolute top-1/4 right-12 w-96 h-96 rounded-full bg-apex-cobalt opacity-20 blur-3xl"></div>
+        <div class="absolute bottom-8 right-1/4 w-80 h-80 rounded-full bg-apex-magenta opacity-15 blur-3xl"></div>
+        <div class="absolute -top-16 -left-16 w-80 h-80 rounded-full bg-apex-cyan opacity-10 blur-3xl"></div>
+      </div>
+
+      <div class="relative max-w-6xl mx-auto px-md sm:px-lg lg:px-xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-2xl lg:gap-xl items-center">
+
+          <!-- Left Column: Editorial Copy & Gradient CTA -->
+          <div class="lg:col-span-6 flex flex-col items-start gap-lg">
+            <span data-component-id="typography-label" data-component-type="typography" data-component-variant="label" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-apex-cyan">APEX VISION STUDIO</span>
+
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">
+              Precision Web Design <span class="text-apex-cyan">&amp; Shopify Stores.</span>
+            </h1>
+
+            <p class="font-headline text-headline-md text-apex-pink" data-design-text-token="headline-md">
+              Built with vision. Engineered to convert.
+            </p>
+
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+              Custom web design, fast Shopify setups, and scalable digital solutions for South African brands. Transparent once-off starter packages or tailored quotes within 24 hours.
+            </p>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-md w-full sm:w-auto">
+              <a href="#intake" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="btn-apex-gradient inline-flex items-center justify-center gap-sm px-xl py-md rounded-md text-surface-dim font-label text-label-lg transition-transform duration-state-change hover:-translate-y-0.5">
+                <span data-design-text-token="label-lg">Start Your Project</span>
+                <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+              </a>
+
+              <a href="#services" class="inline-flex items-center justify-center px-lg py-md rounded-md bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-lg hover:border-apex-cyan hover:text-apex-cyan transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">View Web Services</span>
+              </a>
+
+              <a href="#addons" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-sm px-lg py-md rounded-md bg-surface-container-low text-apex-cyan border border-apex-cyan font-label text-label-lg hover:bg-primary-container hover:text-on-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined" aria-hidden="true">bolt</span>
+                <span data-design-text-token="label-lg">Explore Add-Ons</span>
+              </a>
+            </div>
+
+            <!-- Quick Trust Pills -->
+            <div class="pt-lg border-t border-outline-variant w-full flex flex-wrap gap-x-xl gap-y-sm font-body text-body-sm text-on-surface-variant">
+              <div class="flex items-center gap-sm">
+                <span class="w-2 h-2 rounded-full bg-apex-cyan" aria-hidden="true"></span>
+                <span class="tabular-nums" data-design-text-token="body-sm">Starter Sites from R3,500</span>
+              </div>
+              <div class="flex items-center gap-sm">
+                <span class="w-2 h-2 rounded-full bg-apex-magenta" aria-hidden="true"></span>
+                <span class="tabular-nums" data-design-text-token="body-sm">Shopify Launch from R7,500</span>
+              </div>
+              <div class="flex items-center gap-sm">
+                <span class="w-2 h-2 rounded-full bg-tertiary" aria-hidden="true"></span>
+                <span data-design-text-token="body-sm">PayFast, Yoco &amp; Paystack Ready</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Glowing Geometric Motifs, Emblem & Floating UI Widgets -->
+          <div class="lg:col-span-6 relative flex items-center justify-center min-h-[380px] sm:min-h-[440px]">
+
+            <!-- Decorative Circuit Trace SVG Lines & Sparkles -->
+            <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 520 460" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M110 135 H155 L185 165" stroke="rgba(6,240,216,0.38)" stroke-width="1.5" stroke-linecap="round"></path>
+              <path d="M410 165 L370 195 H345" stroke="rgba(236,72,153,0.42)" stroke-width="1.5" stroke-linecap="round"></path>
+              <path d="M130 335 H175 L200 310" stroke="rgba(124,58,237,0.42)" stroke-width="1.5" stroke-linecap="round"></path>
+              <path d="M395 310 H360 L335 285" stroke="rgba(6,240,216,0.38)" stroke-width="1.5" stroke-linecap="round"></path>
+              <path d="M210 55 L213 63 L221 66 L213 69 L210 77 L207 69 L199 66 L207 63 Z" fill="#06F0D8" opacity="0.9"></path>
+              <path d="M88 232 L91 240 L99 243 L91 246 L88 254 L85 246 L77 243 L85 240 Z" fill="#EC4899" opacity="0.9"></path>
+              <path d="M452 272 L455 279 L462 282 L455 285 L452 292 L449 285 L442 282 L449 279 Z" fill="#CAD5FF" opacity="0.9"></path>
+              <rect x="336" y="64" width="12" height="12" rx="2" stroke="#EC4899" stroke-width="1.5" opacity="0.7"></rect>
+              <rect x="82" y="274" width="12" height="12" rx="2" stroke="#06F0D8" stroke-width="1.5" opacity="0.7"></rect>
+            </svg>
+
+            <!-- Floating Code Badge Left -->
+            <div class="hidden sm:flex items-center gap-xs absolute top-6 left-16 px-md py-sm rounded-md bg-surface-container-high border border-outline-variant shadow-lg animate-float-slow">
+              <span class="font-mono text-mono-sm text-apex-cyan">{</span>
+              <span class="font-mono text-mono-sm text-tertiary">/</span>
+              <span class="font-mono text-mono-sm text-secondary">}</span>
+            </div>
+
+            <!-- Floating Code Badge Right -->
+            <div class="hidden sm:flex items-center gap-xs absolute top-8 right-12 px-md py-sm rounded-md bg-surface-container-high border border-outline-variant shadow-lg animate-float-delayed">
+              <span class="font-mono text-mono-sm text-apex-cyan">&lt;/&gt;</span>
+            </div>
+
+            <!-- Floating Mid-Left CSS Card -->
+            <div class="hidden sm:flex flex-col gap-xs absolute top-28 left-2 w-28 p-sm rounded-md bg-surface-container-high border border-outline-variant shadow-xl animate-float-delayed">
+              <span class="font-mono text-mono-sm text-on-surface-variant">&lt;CSS&gt;</span>
+              <div class="h-1.5 w-16 rounded-full bg-apex-cyan"></div>
+              <div class="h-1.5 w-20 rounded-full bg-apex-cobalt"></div>
+              <div class="h-1.5 w-12 rounded-full bg-apex-magenta"></div>
+            </div>
+
+            <!-- Floating Top-Right Code Editor Card -->
+            <div class="hidden sm:flex flex-col gap-sm absolute top-24 right-2 w-36 p-md rounded-md bg-surface-container-high border border-outline-variant shadow-xl animate-float-slow">
+              <div class="flex items-center gap-xs">
+                <span class="w-2 h-2 rounded-full bg-apex-magenta"></span>
+                <span class="w-2 h-2 rounded-full bg-primary"></span>
+                <span class="w-2 h-2 rounded-full bg-apex-cyan"></span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <div class="h-1.5 w-20 rounded-full bg-apex-cyan"></div>
+                <div class="h-1.5 w-24 rounded-full bg-outline"></div>
+                <div class="h-1.5 w-20 rounded-full bg-apex-magenta"></div>
+              </div>
+            </div>
+
+            <!-- Central Apex Vision Studio Emblem Card -->
+            <div class="relative z-10 w-64 sm:w-80 h-64 sm:h-80 rounded-xl p-sm bg-gradient-to-br from-apex-cyan via-apex-cobalt to-apex-magenta shadow-2xl">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCF0s58Tjqis96MDFQTVL69fDpi7rw9TfFDtGeM3d8oTcIwnT77rfgLIVHFqOhGLR0WSe3dxXE_aPliwroc6Ep2J0OqRyu6R4W74wXNgkdIAsj63kyd9nArGJ6SDVVa_q26suWHr5AQcEo4TPBBLS8IPN5rayN4uc-4-hiHdwFzpBAyl1qhVGeiG5dVmcq4jIEBQYX1LceclCydLXVyuB4xYKkKIvXzHmmogrWjLjWxWRd2i2YpsMA28hW7" alt="Apex Vision Studio geometric prism and optical aperture emblem" class="w-full h-full object-cover rounded-lg bg-surface-container-lowest">
+            </div>
+
+            <!-- Floating Bottom-Left Wireframe UI Window -->
+            <div class="hidden sm:flex flex-col gap-sm absolute bottom-8 left-4 w-36 p-md rounded-md bg-surface-container-high border border-outline-variant shadow-xl animate-float-slow">
+              <div class="flex items-center gap-xs">
+                <span class="w-2 h-2 rounded-full bg-apex-magenta"></span>
+                <span class="w-2 h-2 rounded-full bg-primary"></span>
+                <span class="w-2 h-2 rounded-full bg-apex-cyan"></span>
+              </div>
+              <div class="grid grid-cols-2 gap-xs">
+                <div class="h-8 rounded-sm border border-apex-cyan bg-surface-container-lowest"></div>
+                <div class="flex flex-col justify-center gap-xs">
+                  <div class="h-1.5 w-full rounded-full bg-outline"></div>
+                  <div class="h-2 w-10 rounded-full bg-apex-cobalt"></div>
+                </div>
+              </div>
+              <div class="grid grid-cols-3 gap-xs">
+                <div class="h-2 rounded-sm bg-apex-cyan"></div>
+                <div class="h-2 rounded-sm bg-apex-violet"></div>
+                <div class="h-2 rounded-sm bg-apex-magenta"></div>
+              </div>
+            </div>
+
+            <!-- Floating Bottom-Right Analytics Bars -->
+            <div class="hidden sm:flex items-end gap-xs px-md py-sm rounded-md bg-surface-container-high border border-outline-variant shadow-lg absolute bottom-4 right-10 animate-float-delayed" aria-hidden="true">
+              <span class="w-2 h-3 rounded-t-sm bg-apex-cobalt"></span>
+              <span class="w-2 h-5 rounded-t-sm bg-apex-violet"></span>
+              <span class="w-2 h-4 rounded-t-sm bg-apex-magenta"></span>
+              <span class="w-2 h-7 rounded-t-sm bg-apex-cyan"></span>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Service Packages & Pricing Section -->
+    <section id="services" class="py-3xl max-w-6xl mx-auto px-md sm:px-lg lg:px-xl">
+      <div class="text-center max-w-3xl mx-auto mb-2xl flex flex-col items-center gap-md">
+        <span class="font-label text-label-sm uppercase text-apex-cyan" data-design-text-token="label-sm">
+          SERVICES &amp; PACKAGES
+        </span>
+        <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+          Simple Starting Packages or Custom Builds
+        </h2>
+        <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+          Choose a clear once-off starter package to launch fast, or send your requirements for a tailored e-commerce quote.
+        </p>
+      </div>
+
+      <!-- 3 Package Cards Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-xl items-stretch">
+
+        <!-- Card 1: Starter Website Design -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="studio-card rounded-lg border border-outline-variant p-xl flex flex-col justify-between gap-lg hover:border-apex-cyan transition-colors duration-state-change h-full">
+          <div class="flex flex-col gap-md">
+            <div class="flex items-center justify-between gap-sm">
+              <span class="inline-block px-md py-xs rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">
+                Service &amp; Portfolio Sites
+              </span>
+            </div>
+
+            <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">
+              Starter Website Design
+            </h3>
+
+            <div class="flex items-baseline gap-sm flex-wrap">
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Starting from</span>
+              <span class="font-display text-headline-lg-mobile text-apex-cyan tabular-nums" data-design-text-token="headline-lg-mobile">R3,500</span>
+              <span class="px-sm py-xs rounded-sm bg-surface-container-lowest border border-apex-cyan text-apex-cyan font-label text-label-sm" data-design-text-token="label-sm">once-off</span>
+            </div>
+
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+              <strong class="text-on-surface">Best for:</strong> Service providers, portfolios, and small businesses needing a credible online presence fast.
+            </p>
+
+            <hr class="border-outline-variant">
+
+            <p class="font-label text-label-sm uppercase text-apex-pink" data-design-text-token="label-sm">What’s included:</p>
+            <ul class="flex flex-col gap-md font-body text-body-sm text-on-surface-variant">
+              <li class="flex items-start gap-sm">
+                <span class="material-symbols-outlined text-apex-cyan shrink-0" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-sm"><strong class="text-on-surface">Custom Layout &amp; Styling:</strong> Up to 5 core pages tailored to your brand colors and imagery.</span>
+              </li>
+              <li class="flex items-start gap-sm">
+                <span class="material-symbols-outlined text-apex-cyan shrink-0" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-sm"><strong class="text-on-surface">Mobile-First Design:</strong> Responsive across desktop, tablet, and smartphone screens.</span>
+              </li>
+              <li class="flex items-start gap-sm">
+                <span class="material-symbols-outlined text-apex-cyan shrink-0" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-sm"><strong class="text-on-surface">Lead Capture:</strong> Contact forms, clickable phone/email/WhatsApp links, and social integration.</span>
+              </li>
+              <li class="flex items-start gap-sm">
+                <span class="material-symbols-outlined text-apex-cyan shrink-0" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-sm"><strong class="text-on-surface">Foundational SEO:</strong> Page titles, meta descriptions, image alt text, and clean URLs.</span>
+              </li>
+              <li class="flex items-start gap-sm">
+                <span class="material-symbols-outlined text-apex-cyan shrink-0" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-sm"><strong class="text-on-surface">Launch &amp; Handover:</strong> Domain connection, SSL setup, and a walkthrough video for basic edits.</span>
+              </li>
+            </ul>
+          </div>
+
+          <footer>
+            <button type="button" onclick="selectPackage(&#39;Starter Website Design (from R3,500)&#39;)" class="w-full py-md px-lg rounded-md bg-surface-container-lowest text-on-surface border border-apex-cyan font-label text-label-lg hover:bg-primary-container hover:text-on-primary-container transition-colors duration-state-change cursor-pointer">
+              <span data-design-text-token="label-lg">Select Starter Website</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Card 2: Shopify Store Setup & Launch (Featured) -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="studio-card-featured rounded-lg border-2 border-apex-cyan p-xl relative flex flex-col justify-between gap-lg h-full">
+          <div class="absolute -top-3.5 left-1/2 -translate-x-1/2">
+            <span class="inline-flex items-center px-md py-xs rounded-full bg-gradient-to-r from-apex-cyan via-tertiary to-apex-pink text-surface-dim font-label text-label-sm uppercase shadow-lg" data-design-text-token="label-sm">
+              Most Popular
+            </span>
+          </div>
+
+          <div class="flex flex-col gap-md pt-xs">
+            <div class="flex items-center justify-between gap-sm">
+              <span class="inline-block px-md py-xs rounded-full bg-surface-container-lowest border border-apex-cyan text-apex-cyan font-label text-label-sm" data-design-text-token="label-sm">
+                Online Store Launch
+              </span>
+            </div>
+
+            <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">
+              Shopify Store Setup &amp; Launch
+            </h3>
+
+            <div class="flex items-baseline gap-sm flex-wrap">
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Starting from</span>
+              <span class="font-display text-headline-lg-mobile text-apex-pink tabular-nums" data-design-text-token="headline-lg-mobile">R7,500</span>
+              <span class="px-sm py-xs rounded-sm bg-surface-container-lowest border border-apex-magenta text-apex-pink font-label text-label-sm" data-design-text-token="label-sm">once-off</span>
+            </div>
+            <p class="font-body text-body-sm text-outline" data-design-text-token="body-sm">
+              Excludes Shopify subscription &amp; paid theme/app fees.
+            </p>
+
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+              <strong class="text-on-surface">Best for:</strong> Product-based businesses ready to sell online with a trustworthy checkout experience.
+            </p>
+
+            <hr class="border-outline-variant">
+
+            <p class="font-label text-label-sm uppercase text-apex-cyan" data-design-text-token="label-sm">What’s included:</p>
+            <ul class="flex flex-col gap-md font-body text-body-sm text-on-surface-variant">
+              <li class="flex items-start gap-sm">
+                <span class="material-symbols-outlined text-apex-pink shrink-0" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-sm"><strong class="text-on-surface">Storefront Theme Setup:</strong> Conversion-focused Shopify theme aligned with your brand identity.</span>
+              </li>
+              <li class="flex items-start gap-sm">
+                <span class="material-symbols-outlined text-apex-pink shrink-0" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-sm"><strong class="text-on-surface">Core Pages &amp; Navigation:</strong> Homepage, Catalog, About, Contact, and policy pages.</span>
+              </li>
+              <li class="flex items-start gap-sm">
+                <span class="material-symbols-outlined text-apex-pink shrink-0" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-sm"><strong class="text-on-surface">Product &amp; Collection Upload:</strong> Up to 20 products with variants, pricing, and logical collections.</span>
+              </li>
+              <li class="flex items-start gap-sm">
+                <span class="material-symbols-outlined text-apex-pink shrink-0" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-sm"><strong class="text-on-surface">Payments &amp; Shipping:</strong> PayFast, Yoco, Paystack, or PayPal plus shipping zones and tax setup.</span>
+              </li>
+              <li class="flex items-start gap-sm">
+                <span class="material-symbols-outlined text-apex-pink shrink-0" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-sm"><strong class="text-on-surface">Pre-Launch Testing:</strong> End-to-end test orders plus a handover guide for daily order management.</span>
+              </li>
+            </ul>
+          </div>
+
+          <footer>
+            <button type="button" onclick="selectPackage(&#39;Shopify Store Setup &amp; Launch (from R7,500)&#39;)" class="btn-apex-gradient w-full py-md px-lg rounded-md text-surface-dim font-label text-label-lg cursor-pointer">
+              <span data-design-text-token="label-lg">Select Shopify Setup</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Card 3: Website + E-Commerce Growth Package -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="studio-card rounded-lg border border-outline-variant p-xl flex flex-col justify-between gap-lg hover:border-apex-magenta transition-colors duration-state-change h-full">
+          <div class="flex flex-col gap-md">
+            <div class="flex items-center justify-between gap-sm">
+              <span class="inline-block px-md py-xs rounded-full bg-surface-container-lowest border border-apex-magenta text-apex-pink font-label text-label-sm" data-design-text-token="label-sm">
+                Full Storefront &amp; Scaling
+              </span>
+            </div>
+
+            <h3 class="font-headline font-bold text-body-lg text-on-surface" data-design-text-token="body-lg">
+              Website + E-Commerce Growth
+            </h3>
+
+            <div class="flex flex-col gap-xs">
+              <span class="font-display text-headline-lg-mobile text-on-surface" data-design-text-token="headline-lg-mobile">Custom Quote</span>
+              <span class="font-label text-label-sm text-apex-cyan" data-design-text-token="label-sm">Tailored to your product count &amp; integrations</span>
+            </div>
+
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+              <strong class="text-on-surface">Best for:</strong> Brands wanting a complete digital storefront with extra polish, copy support, and marketing apps.
+            </p>
+
+            <hr class="border-outline-variant">
+
+            <p class="font-label text-label-sm uppercase text-apex-pink" data-design-text-token="label-sm">What’s included:</p>
+            <ul class="flex flex-col gap-md font-body text-body-sm text-on-surface-variant">
+              <li class="flex items-start gap-sm">
+                <span class="material-symbols-outlined text-apex-cyan shrink-0" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-sm">Everything in the <strong class="text-on-surface">Shopify Store Setup &amp; Launch</strong> package</span>
+              </li>
+              <li class="flex items-start gap-sm">
+                <span class="material-symbols-outlined text-apex-cyan shrink-0" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-sm"><strong class="text-on-surface">Expanded Catalog:</strong> 50+ products uploaded and categorized</span>
+              </li>
+              <li class="flex items-start gap-sm">
+                <span class="material-symbols-outlined text-apex-cyan shrink-0" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-sm"><strong class="text-on-surface">Essential App Integrations:</strong> Newsletter pop-ups, product reviews, and social feeds</span>
+              </li>
+              <li class="flex items-start gap-sm">
+                <span class="material-symbols-outlined text-apex-cyan shrink-0" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-sm"><strong class="text-on-surface">On-Page Copy Polish:</strong> Light editing of headlines and product descriptions for conversions</span>
+              </li>
+              <li class="flex items-start gap-sm">
+                <span class="material-symbols-outlined text-apex-cyan shrink-0" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-sm"><strong class="text-on-surface">2 Revision Rounds &amp; 14-Day Support:</strong> Peace of mind while taking first live orders</span>
+              </li>
+            </ul>
+          </div>
+
+          <footer>
+            <button type="button" onclick="selectPackage(&#39;Website + E-Commerce Growth Package (Custom Quote)&#39;)" class="w-full py-md px-lg rounded-md bg-surface-container-lowest text-on-surface border border-apex-magenta font-label text-label-lg hover:bg-secondary-container hover:text-on-secondary-container transition-colors duration-state-change cursor-pointer">
+              <span data-design-text-token="label-lg">Request Custom Quote</span>
+            </button>
+          </footer>
+        </article>
+
+      </div>
+
+      <!-- Optional Add-Ons Section (Interactive Toggleable Cards) -->
+      <div id="addons" class="mt-2xl studio-card rounded-lg border border-outline-variant p-xl sm:p-2xl">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-md pb-lg border-b border-outline-variant">
+          <div class="flex flex-col gap-xs">
+            <span class="font-label text-label-sm uppercase text-apex-pink" data-design-text-token="label-sm">
+              Flexible Extras • Click to Add to Quote
+            </span>
+            <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+              Optional Add-Ons
+            </h3>
+          </div>
+          <span class="inline-flex items-center self-start sm:self-center px-md py-sm rounded-full bg-surface-container-lowest text-apex-cyan border border-apex-cyan font-label text-label-sm" data-design-text-token="label-sm">
+            Quoted on Request
+          </span>
+        </div>
+
+        <div class="mt-lg grid grid-cols-1 md:grid-cols-3 gap-lg items-stretch">
+          <!-- Add-On 1 -->
+          <button type="button" data-addon="Extra Pages or Product Uploads" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" onclick="toggleAddonCard(this)" class="addon-toggle-card text-left p-lg rounded-md bg-surface-container-lowest border border-outline-variant hover:border-apex-cyan transition-colors duration-state-change cursor-pointer flex flex-col gap-sm h-full">
+            <div class="flex items-center justify-between gap-sm w-full">
+              <div class="w-10 h-10 rounded-md bg-surface-container-high text-apex-cyan flex items-center justify-center">
+                <span class="material-symbols-outlined" aria-hidden="true">add_box</span>
+              </div>
+              <span class="addon-status font-label text-label-sm px-md py-xs rounded-full bg-surface-container-high text-on-surface-variant" data-design-text-token="label-sm">
+                + Add to Quote
+              </span>
+            </div>
+            <h4 class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+              Extra Pages or Product Uploads
+            </h4>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              Need more than 5 pages or 20 products? Let us know your volume for a quick add-on rate.
+            </p>
+          </button>
+
+          <!-- Add-On 2 -->
+          <button type="button" data-addon="Basic Copywriting" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" onclick="toggleAddonCard(this)" class="addon-toggle-card text-left p-lg rounded-md bg-surface-container-lowest border border-outline-variant hover:border-apex-magenta transition-colors duration-state-change cursor-pointer flex flex-col gap-sm h-full">
+            <div class="flex items-center justify-between gap-sm w-full">
+              <div class="w-10 h-10 rounded-md bg-surface-container-high text-apex-pink flex items-center justify-center">
+                <span class="material-symbols-outlined" aria-hidden="true">edit_note</span>
+              </div>
+              <span class="addon-status font-label text-label-sm px-md py-xs rounded-full bg-surface-container-high text-on-surface-variant" data-design-text-token="label-sm">
+                + Add to Quote
+              </span>
+            </div>
+            <h4 class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+              Basic Copywriting
+            </h4>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              Don’t have your text ready? Share a quick brief and we’ll draft clear, engaging website copy for you.
+            </p>
+          </button>
+
+          <!-- Add-On 3 -->
+          <button type="button" data-addon="Domain &amp; Business Email Setup" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" onclick="toggleAddonCard(this)" class="addon-toggle-card text-left p-lg rounded-md bg-surface-container-lowest border border-outline-variant hover:border-apex-cyan transition-colors duration-state-change cursor-pointer flex flex-col gap-sm h-full">
+            <div class="flex items-center justify-between gap-sm w-full">
+              <div class="w-10 h-10 rounded-md bg-surface-container-high text-tertiary flex items-center justify-center">
+                <span class="material-symbols-outlined" aria-hidden="true">language</span>
+              </div>
+              <span class="addon-status font-label text-label-sm px-md py-xs rounded-full bg-surface-container-high text-on-surface-variant" data-design-text-token="label-sm">
+                + Add to Quote
+              </span>
+            </div>
+            <h4 class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+              Domain &amp; Email Setup
+            </h4>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              Need help registering your domain and setting up business email (e.g., <span class="text-apex-cyan">hello@yourdomain.co.za</span>)?
+            </p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive 7-Step Project & Quote Intake Questionnaire -->
+    <section id="intake" class="relative py-3xl circuit-grid border-t border-outline-variant bg-surface-dim">
+      <div class="relative max-w-4xl mx-auto px-md sm:px-lg lg:px-xl">
+        <div class="text-center mb-2xl flex flex-col items-center gap-md">
+          <span class="font-label text-label-sm uppercase text-apex-pink" data-design-text-token="label-sm">
+            START YOUR PROJECT
+          </span>
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+            Project &amp; Quote Intake Questionnaire
+          </h2>
+          <p class="font-body text-body-lg text-on-surface-variant max-w-2xl text-pretty" data-design-text-token="body-lg">
+            Share quick answers below with your preferred package and add-ons, and we’ll reply within <strong class="text-apex-cyan">24 hours</strong>.
+          </p>
+        </div>
+
+        <!-- Dark Studio Console Form Card -->
+        <div class="studio-card rounded-lg border border-outline-variant p-lg sm:p-2xl">
+          <!-- Top Console Bar -->
+          <div class="flex items-center justify-between pb-md mb-xl border-b border-outline-variant">
+            <div class="flex items-center gap-sm" aria-hidden="true">
+              <span class="w-3 h-3 rounded-full bg-apex-magenta"></span>
+              <span class="w-3 h-3 rounded-full bg-primary"></span>
+              <span class="w-3 h-3 rounded-full bg-apex-cyan"></span>
+            </div>
+            <span class="font-label text-label-sm text-apex-cyan bg-surface-container-lowest border border-apex-cyan px-md py-xs rounded-full" data-design-text-token="label-sm">
+              24h Turnaround
+            </span>
+          </div>
+
+          <form id="quoteForm" class="flex flex-col gap-xl" novalidate>
+
+            <!-- Contact Info -->
+            <div class="bg-surface-container-lowest p-lg rounded-md border border-outline-variant flex flex-col gap-md">
+              <h3 class="font-label text-label-sm uppercase text-apex-cyan" data-design-text-token="label-sm">Your Contact Details</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs">
+                  <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Your Name <span class="text-apex-pink">*</span></span>
+                  <input type="text" id="clientName" name="clientName" required placeholder="e.g., Thabo Mokoena" class="w-full px-md py-md rounded-md border border-outline-variant bg-surface-container-high text-on-surface placeholder-outline font-body text-body-md focus:outline-none focus:ring-2 focus:ring-apex-cyan focus:border-apex-cyan">
+                </label>
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs">
+                  <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Email or WhatsApp <span class="text-apex-pink">*</span></span>
+                  <input type="text" id="clientContact" name="clientContact" required placeholder="e.g., thabo@company.co.za" class="w-full px-md py-md rounded-md border border-outline-variant bg-surface-container-high text-on-surface placeholder-outline font-body text-body-md focus:outline-none focus:ring-2 focus:ring-apex-cyan focus:border-apex-cyan">
+                </label>
+              </div>
+            </div>
+
+            <!-- Question 1 -->
+            <label class="flex flex-col gap-xs">
+              <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">
+                1. Your Business &amp; Goal <span class="text-apex-pink">*</span>
+              </span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                What does your business do, and what is the main goal for this website or store?
+              </span>
+              <textarea id="q1BusinessGoal" name="q1BusinessGoal" rows="3" required placeholder="Tell us about your business and what you want your site to achieve..." class="w-full px-md py-md rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface placeholder-outline font-body text-body-md focus:outline-none focus:ring-2 focus:ring-apex-cyan focus:border-apex-cyan"></textarea>
+            </label>
+
+            <!-- Question 2 -->
+            <div class="flex flex-col gap-md">
+              <div class="flex flex-col gap-xs">
+                <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">
+                  2. Which Option Fits Best? <span class="text-apex-pink">*</span>
+                </span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                  Select a package below and any optional add-ons:
+                </span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-md" id="packageRadioGroup">
+                <label class="flex items-center gap-md p-md rounded-md border border-outline-variant bg-surface-container-lowest hover:border-apex-cyan cursor-pointer has-[:checked]:border-apex-cyan has-[:checked]:bg-surface-container-high">
+                  <input type="radio" name="selectedPackage" value="Starter Website Design (from R3,500)" class="text-apex-cyan focus:ring-apex-cyan shrink-0">
+                  <div class="flex flex-col gap-xs">
+                    <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Starter Website Design</span>
+                    <span class="font-body text-body-sm text-apex-cyan tabular-nums" data-design-text-token="body-sm">Starting from R3,500</span>
+                  </div>
+                </label>
+
+                <label class="flex items-center gap-md p-md rounded-md border border-outline-variant bg-surface-container-lowest hover:border-apex-cyan cursor-pointer has-[:checked]:border-apex-cyan has-[:checked]:bg-surface-container-high">
+                  <input type="radio" name="selectedPackage" value="Shopify Store Setup &amp; Launch (from R7,500)" checked class="text-apex-cyan focus:ring-apex-cyan shrink-0">
+                  <div class="flex flex-col gap-xs">
+                    <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Shopify Store Setup &amp; Launch</span>
+                    <span class="font-body text-body-sm text-apex-pink tabular-nums" data-design-text-token="body-sm">Starting from R7,500</span>
+                  </div>
+                </label>
+
+                <label class="flex items-center gap-md p-md rounded-md border border-outline-variant bg-surface-container-lowest hover:border-apex-cyan cursor-pointer has-[:checked]:border-apex-cyan has-[:checked]:bg-surface-container-high">
+                  <input type="radio" name="selectedPackage" value="Website + E-Commerce Growth Package (Custom Quote)" class="text-apex-cyan focus:ring-apex-cyan shrink-0">
+                  <div class="flex flex-col gap-xs">
+                    <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Website + E-Commerce Growth</span>
+                    <span class="font-body text-body-sm text-apex-pink" data-design-text-token="body-sm">Custom quote</span>
+                  </div>
+                </label>
+
+                <label class="flex items-center gap-md p-md rounded-md border border-outline-variant bg-surface-container-lowest hover:border-apex-cyan cursor-pointer has-[:checked]:border-apex-cyan has-[:checked]:bg-surface-container-high">
+                  <input type="radio" name="selectedPackage" value="Not sure yet—recommend what fits best" class="text-apex-cyan focus:ring-apex-cyan shrink-0">
+                  <div class="flex flex-col gap-xs">
+                    <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Not sure yet</span>
+                    <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Recommend what fits best</span>
+                  </div>
+                </label>
+              </div>
+
+              <!-- Optional Add-Ons Checkboxes -->
+              <div class="p-md rounded-md bg-surface-container-lowest border border-outline-variant flex flex-col gap-sm">
+                <span class="font-label text-label-sm uppercase text-apex-pink" data-design-text-token="label-sm">Optional Add-Ons (Quoted on Request)</span>
+                <div class="flex flex-wrap gap-md">
+                  <label class="inline-flex items-center gap-sm font-body text-body-sm text-on-surface cursor-pointer bg-surface-container-high px-md py-sm rounded-sm border border-outline-variant hover:border-apex-magenta">
+                    <input type="checkbox" name="addonsNeeded" value="Extra Pages or Product Uploads" onchange="syncAddonCardsFromCheckboxes()" class="rounded-sm text-apex-magenta focus:ring-apex-magenta">
+                    <span data-design-text-token="body-sm">Extra Pages / Product Uploads</span>
+                  </label>
+                  <label class="inline-flex items-center gap-sm font-body text-body-sm text-on-surface cursor-pointer bg-surface-container-high px-md py-sm rounded-sm border border-outline-variant hover:border-apex-magenta">
+                    <input type="checkbox" name="addonsNeeded" value="Basic Copywriting" onchange="syncAddonCardsFromCheckboxes()" class="rounded-sm text-apex-magenta focus:ring-apex-magenta">
+                    <span data-design-text-token="body-sm">Basic Copywriting</span>
+                  </label>
+                  <label class="inline-flex items-center gap-sm font-body text-body-sm text-on-surface cursor-pointer bg-surface-container-high px-md py-sm rounded-sm border border-outline-variant hover:border-apex-magenta">
+                    <input type="checkbox" name="addonsNeeded" value="Domain &amp; Business Email Setup" onchange="syncAddonCardsFromCheckboxes()" class="rounded-sm text-apex-magenta focus:ring-apex-magenta">
+                    <span data-design-text-token="body-sm">Domain &amp; Email Setup</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Question 3 -->
+            <label class="flex flex-col gap-xs">
+              <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">3. Pages &amp; Products</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                Roughly how many pages do you need, or how many products will you be selling?
+              </span>
+              <input type="text" id="q3PagesProducts" name="q3PagesProducts" placeholder="e.g., 5 pages, or ~30 apparel items with S/M/L sizes" class="w-full px-md py-md rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface placeholder-outline font-body text-body-md focus:outline-none focus:ring-2 focus:ring-apex-cyan focus:border-apex-cyan">
+            </label>
+
+            <!-- Question 4 -->
+            <div class="flex flex-col gap-md">
+              <div class="flex flex-col gap-xs">
+                <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">4. Content &amp; Brand Assets</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                  Tick what you already have ready and what you need help with:
+                </span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+                <div class="p-md rounded-md bg-surface-container-lowest border border-outline-variant flex flex-col gap-sm">
+                  <span class="font-label text-label-sm uppercase text-apex-cyan" data-design-text-token="label-sm">Assets You Already Have</span>
+                  <label class="flex items-center gap-sm font-body text-body-sm text-on-surface cursor-pointer">
+                    <input type="checkbox" name="assetsReady" value="Logo" class="rounded-sm text-apex-cyan focus:ring-apex-cyan">
+                    <span data-design-text-token="body-sm">Logo</span>
+                  </label>
+                  <label class="flex items-center gap-sm font-body text-body-sm text-on-surface cursor-pointer">
+                    <input type="checkbox" name="assetsReady" value="Brand colours &amp; fonts" class="rounded-sm text-apex-cyan focus:ring-apex-cyan">
+                    <span data-design-text-token="body-sm">Brand colours &amp; fonts</span>
+                  </label>
+                  <label class="flex items-center gap-sm font-body text-body-sm text-on-surface cursor-pointer">
+                    <input type="checkbox" name="assetsReady" value="Photos / product images" class="rounded-sm text-apex-cyan focus:ring-apex-cyan">
+                    <span data-design-text-token="body-sm">Photos / product images</span>
+                  </label>
+                  <label class="flex items-center gap-sm font-body text-body-sm text-on-surface cursor-pointer">
+                    <input type="checkbox" name="assetsReady" value="Written text ready" class="rounded-sm text-apex-cyan focus:ring-apex-cyan">
+                    <span data-design-text-token="body-sm">Written text ready</span>
+                  </label>
+                </div>
+
+                <div class="p-md rounded-md bg-surface-container-lowest border border-outline-variant flex flex-col gap-sm">
+                  <span class="font-label text-label-sm uppercase text-apex-pink" data-design-text-token="label-sm">Help Needed With</span>
+                  <label class="flex items-center gap-sm font-body text-body-sm text-on-surface cursor-pointer">
+                    <input type="checkbox" name="helpNeeded" value="Copywriting" class="rounded-sm text-apex-magenta focus:ring-apex-magenta">
+                    <span data-design-text-token="body-sm">Copywriting</span>
+                  </label>
+                  <label class="flex items-center gap-sm font-body text-body-sm text-on-surface cursor-pointer">
+                    <input type="checkbox" name="helpNeeded" value="Image sourcing" class="rounded-sm text-apex-magenta focus:ring-apex-magenta">
+                    <span data-design-text-token="body-sm">Image sourcing</span>
+                  </label>
+                  <label class="flex items-center gap-sm font-body text-body-sm text-on-surface cursor-pointer">
+                    <input type="checkbox" name="helpNeeded" value="Domain &amp; email setup" class="rounded-sm text-apex-magenta focus:ring-apex-magenta">
+                    <span data-design-text-token="body-sm">Domain &amp; email setup</span>
+                  </label>
+                  <input type="text" id="q4AssetNotes" name="q4AssetNotes" placeholder="Extra notes on content/assets..." class="w-full px-md py-sm rounded-sm border border-outline-variant bg-surface-container-high text-on-surface placeholder-outline font-body text-body-sm focus:outline-none focus:ring-1 focus:ring-apex-cyan">
+                </div>
+              </div>
+            </div>
+
+            <!-- Question 5 -->
+            <div class="flex flex-col gap-md">
+              <div class="flex flex-col gap-xs">
+                <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">5. Must-Have Features &amp; Integrations</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                  Tap the features you need or enter custom integrations below:
+                </span>
+              </div>
+              <div class="flex flex-wrap gap-sm">
+                <label class="inline-flex items-center gap-sm px-md py-sm rounded-md border border-outline-variant bg-surface-container-lowest font-body text-body-sm text-on-surface-variant cursor-pointer hover:border-apex-cyan has-[:checked]:bg-primary-container has-[:checked]:text-on-primary-container has-[:checked]:border-apex-cyan">
+                  <input type="checkbox" name="features" value="Quote / Order Form" class="sr-only">
+                  <span data-design-text-token="body-sm">Quote / Order Form</span>
+                </label>
+                <label class="inline-flex items-center gap-sm px-md py-sm rounded-md border border-outline-variant bg-surface-container-lowest font-body text-body-sm text-on-surface-variant cursor-pointer hover:border-apex-cyan has-[:checked]:bg-primary-container has-[:checked]:text-on-primary-container has-[:checked]:border-apex-cyan">
+                  <input type="checkbox" name="features" value="WhatsApp Chat" class="sr-only">
+                  <span data-design-text-token="body-sm">WhatsApp Chat</span>
+                </label>
+                <label class="inline-flex items-center gap-sm px-md py-sm rounded-md border border-outline-variant bg-surface-container-lowest font-body text-body-sm text-on-surface-variant cursor-pointer hover:border-apex-cyan has-[:checked]:bg-primary-container has-[:checked]:text-on-primary-container has-[:checked]:border-apex-cyan">
+                  <input type="checkbox" name="features" value="PayFast / Yoco / Paystack" class="sr-only">
+                  <span data-design-text-token="body-sm">PayFast / Yoco / Paystack</span>
+                </label>
+                <label class="inline-flex items-center gap-sm px-md py-sm rounded-md border border-outline-variant bg-surface-container-lowest font-body text-body-sm text-on-surface-variant cursor-pointer hover:border-apex-cyan has-[:checked]:bg-primary-container has-[:checked]:text-on-primary-container has-[:checked]:border-apex-cyan">
+                  <input type="checkbox" name="features" value="Courier / Shipping Zones" class="sr-only">
+                  <span data-design-text-token="body-sm">Courier / Shipping Zones</span>
+                </label>
+                <label class="inline-flex items-center gap-sm px-md py-sm rounded-md border border-outline-variant bg-surface-container-lowest font-body text-body-sm text-on-surface-variant cursor-pointer hover:border-apex-cyan has-[:checked]:bg-primary-container has-[:checked]:text-on-primary-container has-[:checked]:border-apex-cyan">
+                  <input type="checkbox" name="features" value="Product Reviews" class="sr-only">
+                  <span data-design-text-token="body-sm">Product Reviews</span>
+                </label>
+                <label class="inline-flex items-center gap-sm px-md py-sm rounded-md border border-outline-variant bg-surface-container-lowest font-body text-body-sm text-on-surface-variant cursor-pointer hover:border-apex-cyan has-[:checked]:bg-primary-container has-[:checked]:text-on-primary-container has-[:checked]:border-apex-cyan">
+                  <input type="checkbox" name="features" value="Email Pop-ups" class="sr-only">
+                  <span data-design-text-token="body-sm">Email Pop-ups</span>
+                </label>
+              </div>
+              <input type="text" id="q5OtherFeatures" name="q5OtherFeatures" placeholder="Any other specific apps, integrations, or features?" class="w-full px-md py-md rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface placeholder-outline font-body text-body-md focus:outline-none focus:ring-2 focus:ring-apex-cyan focus:border-apex-cyan">
+            </div>
+
+            <!-- Question 6 -->
+            <label class="flex flex-col gap-xs">
+              <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">6. Look &amp; Feel</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                Share 1–3 websites or online stores you like the style of, or any look you want to avoid:
+              </span>
+              <textarea id="q6LookFeel" name="q6LookFeel" rows="2" placeholder="Paste inspiration links or describe the vibe (e.g., clean &amp; minimal, dark tech, luxury)..." class="w-full px-md py-md rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface placeholder-outline font-body text-body-md focus:outline-none focus:ring-2 focus:ring-apex-cyan focus:border-apex-cyan"></textarea>
+            </label>
+
+            <!-- Question 7 -->
+            <label class="flex flex-col gap-xs">
+              <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">7. Timeline &amp; Budget (ZAR)</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                Target launch date and rough budget range in ZAR:
+              </span>
+              <input type="text" id="q7TimelineBudget" name="q7TimelineBudget" placeholder="e.g., Hoping to launch within 3 weeks; budget around R7,500 – R10,000" class="w-full px-md py-md rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface placeholder-outline font-body text-body-md focus:outline-none focus:ring-2 focus:ring-apex-cyan focus:border-apex-cyan">
+            </label>
+
+            <!-- Validation Message Box -->
+            <div id="formErrorBox" class="hidden p-md rounded-md bg-surface-container-high border border-error text-error font-body text-body-sm">
+              Please fill in your name, contact details, and your business &amp; goal so we can generate an accurate quote brief.
+            </div>
+
+            <!-- Submit Button -->
+            <div class="flex flex-col gap-sm">
+              <button type="submit" class="btn-apex-gradient w-full py-md px-xl rounded-md text-surface-dim font-label text-label-lg cursor-pointer">
+                <span data-design-text-token="label-lg">Generate Project Brief →</span>
+              </button>
+              <p class="text-center font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                No obligation. We review every brief personally and reply within 24 hours.
+              </p>
+            </div>
+          </form>
+
+          <!-- Live Brief Generator Output -->
+          <div id="confirmationBox" class="hidden mt-xl pt-xl border-t border-outline-variant flex flex-col gap-md">
+            <div class="p-lg rounded-md bg-surface-container-lowest border border-apex-cyan flex items-start gap-md">
+              <div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined" aria-hidden="true">check</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <h4 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Your Apex Vision Studio Brief is Ready</h4>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                  Copy your formatted brief below and send it via WhatsApp or email. We’ll get back to you within 24 hours.
+                </p>
+              </div>
+            </div>
+
+            <label for="briefOutput" class="font-label text-label-sm uppercase text-apex-pink" data-design-text-token="label-sm">
+              Formatted Project Brief
+            </label>
+            <textarea id="briefOutput" readonly rows="10" class="w-full p-md rounded-md bg-surface-container-lowest text-apex-cyan font-mono text-mono-sm border border-outline-variant focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"></textarea>
+
+            <div class="flex flex-wrap gap-md">
+              <button type="button" id="copyBriefBtn" onclick="copyBrief()" class="btn-apex-gradient inline-flex items-center justify-center gap-sm px-lg py-md rounded-md text-surface-dim font-label text-label-lg cursor-pointer">
+                <span class="material-symbols-outlined" aria-hidden="true">content_copy</span>
+                <span id="copyBtnText" data-design-text-token="label-lg">Copy Project Brief</span>
+              </button>
+              <button type="button" onclick="resetQuoteForm()" class="inline-flex items-center justify-center px-lg py-md rounded-md bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-lg hover:border-apex-cyan cursor-pointer">
+                <span data-design-text-token="label-lg">Edit Answers</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Studio Ethos / About Us Teaser Section -->
+    <section id="about-teaser" class="py-2xl border-t border-outline-variant bg-surface">
+      <div class="max-w-6xl mx-auto px-md sm:px-lg lg:px-xl">
+        <div class="studio-card rounded-xl border border-outline-variant p-xl sm:p-2xl relative overflow-hidden">
+          <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-xl items-center">
+            <div class="lg:col-span-8 flex flex-col gap-md">
+              <span class="font-label text-label-sm uppercase text-apex-cyan" data-design-text-token="label-sm">
+                ABOUT US • NO CORPORATE FLUFF
+              </span>
+              <h2 class="font-headline text-headline-md text-on-surface text-balance" data-design-text-token="headline-md">
+                Direct to the builders. Built for South African businesses.
+              </h2>
+              <p class="font-body text-body-md text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md">
+                Apex Vision Studio is a hands-on web and Shopify studio. No 6-month retainers, no buzzword manifestos—just clean, fast sites wired up with PayFast, Yoco, Paystack, and WhatsApp lead capture.
+              </p>
+            </div>
+            <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end justify-end gap-sm">
+              <a href="#intake" class="btn-apex-gradient inline-flex items-center justify-center gap-sm px-xl py-md rounded-md text-surface-dim font-label text-label-lg">
+                <span data-design-text-token="label-lg">Start Your Brief</span>
+                <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-surface-dim border-t border-outline-variant py-xl">
+    <div class="max-w-6xl mx-auto px-md sm:px-lg lg:px-xl flex flex-col sm:flex-row items-center justify-between gap-md font-body text-body-sm text-on-surface-variant">
+      <span data-design-text-token="body-sm">© 2026 Apex Vision Studio. Web Design &amp; Shopify Launch.</span>
+      <div class="flex items-center gap-lg">
+        <a href="#services" class="hover:text-apex-cyan transition-colors duration-state-change">Services</a>
+        <a href="#addons" class="hover:text-apex-cyan transition-colors duration-state-change">Add-Ons</a>
+        <a href="#intake" class="hover:text-apex-cyan transition-colors duration-state-change">Quote Form</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function selectPackage(pkgValue) {
+      var radios = document.querySelectorAll('input[name="selectedPackage"]');
+      radios.forEach(function(r) {
+        if (r.value === pkgValue) r.checked = true;
+      });
+      var intake = document.getElementById('intake');
+      if (intake) intake.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function toggleAddonCard(btn) {
+      var addonName = btn.getAttribute('data-addon');
+      var status = btn.querySelector('.addon-status');
+      var checkbox = document.querySelector('input[name="addonsNeeded"][value="' + addonName + '"]');
+      var isSelected = btn.getAttribute('data-selected') === 'true';
+
+      if (isSelected) {
+        btn.setAttribute('data-selected', 'false');
+        btn.classList.remove('border-apex-cyan', 'bg-surface-container-high');
+        btn.classList.add('border-outline-variant', 'bg-surface-container-lowest');
+        if (status) {
+          status.textContent = '+ Add to Quote';
+          status.classList.remove('bg-primary-container', 'text-on-primary-container');
+          status.classList.add('bg-surface-container-high', 'text-on-surface-variant');
+        }
+        if (checkbox) checkbox.checked = false;
+      } else {
+        btn.setAttribute('data-selected', 'true');
+        btn.classList.remove('border-outline-variant', 'bg-surface-container-lowest');
+        btn.classList.add('border-apex-cyan', 'bg-surface-container-high');
+        if (status) {
+          status.textContent = 'Added to Quote';
+          status.classList.remove('bg-surface-container-high', 'text-on-surface-variant');
+          status.classList.add('bg-primary-container', 'text-on-primary-container');
+        }
+        if (checkbox) checkbox.checked = true;
+      }
+    }
+
+    function syncAddonCardsFromCheckboxes() {
+      var checkboxes = document.querySelectorAll('input[name="addonsNeeded"]');
+      checkboxes.forEach(function(cb) {
+        var card = document.querySelector('.addon-toggle-card[data-addon="' + cb.value + '"]');
+        if (!card) return;
+        var status = card.querySelector('.addon-status');
+        if (cb.checked) {
+          card.setAttribute('data-selected', 'true');
+          card.classList.remove('border-outline-variant', 'bg-surface-container-lowest');
+          card.classList.add('border-apex-cyan', 'bg-surface-container-high');
+          if (status) {
+            status.textContent = 'Added to Quote';
+            status.classList.remove('bg-surface-container-high', 'text-on-surface-variant');
+            status.classList.add('bg-primary-container', 'text-on-primary-container');
+          }
+        } else {
+          card.setAttribute('data-selected', 'false');
+          card.classList.remove('border-apex-cyan', 'bg-surface-container-high');
+          card.classList.add('border-outline-variant', 'bg-surface-container-lowest');
+          if (status) {
+            status.textContent = '+ Add to Quote';
+            status.classList.remove('bg-primary-container', 'text-on-primary-container');
+            status.classList.add('bg-surface-container-high', 'text-on-surface-variant');
+          }
+        }
+      });
+    }
+
+    var quoteForm = document.getElementById('quoteForm');
+    if (quoteForm) {
+      quoteForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        var name = document.getElementById('clientName').value.trim();
+        var contact = document.getElementById('clientContact').value.trim();
+        var goal = document.getElementById('q1BusinessGoal').value.trim();
+        var errorBox = document.getElementById('formErrorBox');
+
+        if (!name || !contact || !goal) {
+          errorBox.classList.remove('hidden');
+          return;
+        }
+        errorBox.classList.add('hidden');
+
+        var pkgEl = document.querySelector('input[name="selectedPackage"]:checked');
+        var pkg = pkgEl ? pkgEl.value : 'Not specified';
+        var addons = Array.from(document.querySelectorAll('input[name="addonsNeeded"]:checked')).map(function(c) { return c.value; });
+        var pages = document.getElementById('q3PagesProducts').value.trim() || 'Not specified';
+        var features = Array.from(document.querySelectorAll('input[name="features"]:checked')).map(function(c) { return c.value; });
+        var otherFeatures = document.getElementById('q5OtherFeatures').value.trim();
+        if (otherFeatures) features.push(otherFeatures);
+        var timeline = document.getElementById('q7TimelineBudget').value.trim() || 'Not specified';
+
+        var brief = [
+          'APEX VISION STUDIO — PROJECT BRIEF',
+          'Client: ' + name + ' (' + contact + ')',
+          'Package: ' + pkg,
+          'Add-Ons: ' + (addons.length ? addons.join(', ') : 'None'),
+          'Business & Goal: ' + goal,
+          'Pages / Products: ' + pages,
+          'Features: ' + (features.length ? features.join(', ') : 'Standard'),
+          'Timeline & Budget: ' + timeline
+        ].join('\n');
+
+        document.getElementById('briefOutput').value = brief;
+        quoteForm.classList.add('hidden');
+        document.getElementById('confirmationBox').classList.remove('hidden');
+      });
+    }
+
+    function copyBrief() {
+      var output = document.getElementById('briefOutput');
+      if (!output) return;
+      output.select();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(output.value).catch(function() {});
+      }
+      var btnText = document.getElementById('copyBtnText');
+      if (btnText) {
+        btnText.textContent = 'Copied to Clipboard';
+        setTimeout(function() { btnText.textContent = 'Copy Project Brief'; }, 2000);
+      }
+    }
+
+    function resetQuoteForm() {
+      document.getElementById('confirmationBox').classList.add('hidden');
+      document.getElementById('quoteForm').classList.remove('hidden');
+    }
+  </script>
+
+
+</body></html>

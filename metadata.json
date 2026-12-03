@@ -1,0 +1,6 @@
+{
+  "name": "Apex Vision Studio",
+  "description": "Precision Web Design, Shopify Stores, Add-Ons, and Portfolio for South African brands.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
